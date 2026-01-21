@@ -1,0 +1,24 @@
+<html><body>demo</body></html>
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Fake→Real Demo</title></head>
+<body>
+  <h2>Fake → Real demo</h2>
+  <textarea id="in" rows="6" cols="80">Aliens invaded the city center and caused panic across the region.</textarea><br/>
+  <button id="go">Transform</button>
+  <pre id="out"></pre>
+
+  <script>
+    document.getElementById('go').onclick = async () => {
+      const text = document.getElementById('in').value;
+      const res = await fetch('http://127.0.0.1:8000/transform', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({text})
+      });
+      const j = await res.json();
+      document.getElementById('out').textContent = JSON.stringify(j, null, 2);
+    }
+  </script>
+</body>
+</html>
